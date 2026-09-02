@@ -31,19 +31,19 @@ module lzc # (
         if (count_hi < $clog2(WIDTH)'(WIDTH_HI))
           count_o = $bits(count_o)'(count_hi);
         else
-          count_o = $bits(count_o)'(WIDTH_HI) + count_lo;
+          count_o = $clog2(WIDTH)'(WIDTH_HI) + $bits(count_o)'(count_lo);
       end
   end
   else if (WIDTH == 3) begin : gen_root_odd
     assign count_o = (bits_i == 3'b000) ? 3 :
-                    (bits_i == 3'b001) ? 2 :
-                    (bits_i[WIDTH-1:1] == 2'b01) ? 1 :
-                    0;
+                     (bits_i == 3'b001) ? 2 :
+                     (bits_i[WIDTH-1:1] == 2'b01) ? 1 :
+                     0;
   end
   else begin : gen_root_even
     assign count_o = (bits_i == 2'b00) ? 2 :
-                    (bits_i == 2'b01) ? 1 :
-                    0;
+                     (bits_i == 2'b01) ? 1 :
+                     0;
   end
   endgenerate
 

@@ -8,7 +8,8 @@ localparam POSIT_EXP_LEN = MAX_REG_LEN + ES;
 
 // Exponent field of the intermediate representation
 // is fit to the max exp size of the posit rep or a double exp
-localparam EXP_LEN = $max(POSIT_EXP_LEN, 11);
+localparam DOUBLE_EXP_LEN = 11;
+localparam EXP_LEN = (POSIT_EXP_LEN > DOUBLE_EXP_LEN) ? POSIT_EXP_LEN : DOUBLE_EXP_LEN;
 
 typedef struct {
     logic sign;
